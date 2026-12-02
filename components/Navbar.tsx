@@ -65,7 +65,7 @@ export default function Navbar() {
               The Hedge Front
             </Link>
 
-            <Link href="/blogs/the-rise-of-female-focused-finance-why-gender-tailored-money-advice-is-booming" id="navbar-cta" className="da-navbar__cta-btn">
+            <Link href="/blogs/demystifying-crypto-derivatives-why-perpetual-swaps-rule-the-digital-asset-world" id="navbar-cta" className="da-navbar__cta-btn">
               Latest Dispatch →
             </Link>
 
@@ -140,7 +140,7 @@ export default function Navbar() {
                 <NewsletterSignup />
               </div>
               <Link
-                href="/blogs/the-rise-of-female-focused-finance-why-gender-tailored-money-advice-is-booming"
+                href="/blogs/demystifying-crypto-derivatives-why-perpetual-swaps-rule-the-digital-asset-world"
                 className="da-navbar__mobile-cta"
                 onClick={() => setMobileOpen(false)}
               >
