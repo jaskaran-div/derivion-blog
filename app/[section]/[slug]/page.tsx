@@ -33,7 +33,7 @@ export async function generateStaticParams() {
 
 const sectionMeta: Record<string, { label: string; href: string; color: string }> = {
   news: { label: 'News & Insights', href: '/news', color: '#4ade80' },
-  articles: { label: 'Longform Articles', href: '/articles', color: 'var(--gold)' },
+  articles: { label: 'Articles', href: '/articles', color: 'var(--gold)' },
   blogs: { label: 'Creator Blogs', href: '/blogs', color: '#60a5fa' },
   magazine: { label: 'The Magazine', href: '/magazine', color: '#c084fc' },
   'special-reports': { label: 'Special Reports', href: '/special-reports', color: '#f87171' },

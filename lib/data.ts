@@ -136,9 +136,131 @@ function sortByDateDesc<T extends { date: string }>(items: T[]): T[] {
 }
 
 // ============================================================
-// ARTICLES (Cleared as requested - gathering latest info)
+// ARTICLES
 // ============================================================
-export const articles: Article[] = [];
+export const articles: Article[] = [
+  {
+    id: 'a1',
+    slug: 'rbi-surprise-50-bps-rate-hike-what-it-means-for-your-money-markets-and-trading-strategy',
+    section: 'articles',
+    category: 'Monetary Policy',
+    title: 'The RBI’s Surprise 50-Bps Rate Hike: What It Means for Your Money, Markets, and Trading Strategy',
+    subtitle: 'A front-loaded hike to 6.00% caught markets off guard. Here is why the RBI acted, how each sector is reacting, and how to position your portfolio.',
+    excerpt: 'The RBI raised the repo rate by 50 bps to 6.00% to rein in inflation that breached the 6% ceiling. What it means for home loan EMIs, fixed deposits, equities, bonds and derivatives traders.',
+    author: { name: 'ISFT Research Desk', initials: 'IS', role: 'Research Desk', bureau: 'ISFT' },
+    date: 'December 4, 2026',
+    readTime: '9 min read',
+    tags: ['RBI', 'Repo Rate', 'Monetary Policy', 'Inflation', 'Home Loans', 'Fixed Deposits', 'Bank Nifty', 'Bond Yields'],
+    featured: true,
+    body: `If you were expecting a routine monetary policy announcement from the Reserve Bank of India (RBI), the Monetary Policy Committee (MPC) delivered a major curveball. In an aggressive move that caught financial markets off guard, RBI Governor Sanjay Malhotra announced a front-loaded 50-basis-point (bps) hike in the benchmark repo rate, raising it from 5.50% to 6.00%.
+
+While the consensus among economists had favored a modest 25-basis-point increase, the central bank opted for a bold, preventive strike to rein in persistent inflation while maintaining its policy stance of "calibrated tightening."
+
+Monetary policy decisions do not stay trapped inside central bank boardrooms. A 50-bps adjustment ripples through every layer of the Indian economy—affecting monthly home loan EMIs, fixed deposit returns, commercial real estate financing, corporate credit lines, and daily stock market volatility.
+
+Whether you are a home loan borrower, a conservative fixed-income saver, a long-term equity investor, or an active derivatives trader, here is a comprehensive deep dive into why the RBI acted, how different sectors are reacting, and how to position your portfolio for the months ahead.
+
+## 1. The Macroeconomic Triggers: Why the RBI Acted Aggressively
+
+Central banks do not deliver outsized rate hikes without pressing economic drivers. The MPC’s 5–1 vote for a 50-bps rate increase was shaped by a clear macroeconomic conflict: rising headline inflation versus exceptionally resilient domestic growth.
+
+| December 2026 Monetary Policy | Key Metric |
+|---|---|
+| Benchmark Repo Rate | 6.00% (Up 50 bps from 5.50%) |
+| Policy Stance | Calibrated Tightening |
+| FY27 Real GDP Growth Forecast | 7.5% (Upward revision from 7.1%) |
+| FY27 CPI Inflation Forecast | 5.3% (Q3 at 6.3%, Q4 at 6.1%) |
+| October CPI Inflation | 6.09% (Breached 6.00% upper ceiling) |
+| October Food Inflation | 8.94% (Driven by vegetables, pulses, and cereals) |
+
+### The Inflation Breach
+
+The primary catalyst behind the rate hike was October’s Consumer Price Index (CPI) reading, which jumped to 6.09%—officially breaching the RBI’s upper tolerance ceiling of 6.00% for the first time in two years.
+
+The surge was heavily driven by an 8.94% spike in food inflation, spanning both perishable and non-perishable staples like vegetables, pulses, and foodgrains, exacerbated by prolonged El Niño conditions.
+
+More concerning for the central bank was the broadening of price pressures into core inflation. Nearly 40% of core CPI items recorded inflation rates above 4% in October, compared to just 10% at the start of the fiscal year.
+
+### The GDP Growth Cushion
+
+Raising interest rates is fundamentally a mechanism to moderate aggregate demand. However, the RBI felt comfortable delivering a larger hike because India’s underlying economy is running strong.
+
+Second-quarter (Q2) real GDP expanded by a robust 7.9%, bringing first-half (H1) growth to 7.9%. Citing sustained momentum across manufacturing, construction, financial services, and domestic consumption, the RBI revised its full-year FY27 GDP growth forecast upward to 7.5%. This solid economic backdrop gave the central bank the necessary leeway to tackle inflation head-on without risking an economic slowdown.
+
+### External Volatility
+
+Global factors also weighed on the decision. Elevated international crude oil prices, firm U.S. bond yields running above 5%, and persistent geopolitical tensions created ongoing risks of imported inflation and currency fluctuations, prompting the RBI to fortify domestic monetary defenses.
+
+## 2. Intended Policy Goals: Front-Loading to Anchor Expectations
+
+Why did the RBI choose a 50-bps hike today rather than splitting the tightening across multiple meetings? The central bank's strategy centers on front-loading. By delivering a larger rate increase early, the RBI aims to achieve three strategic objectives:
+
+- **Smother Inflation Expectations:** Unchecked food inflation risks bleeding into household and business inflation expectations. A decisive hike signals to price-setters that the central bank will not tolerate secondary price spillovers.
+- **Remove the 'Hope Trade':** Speculation that rate cuts were around the corner had kept liquidity conditions easy. Governor Malhotra clarified that near-term rate cuts are off the table, forcing businesses and financial markets to align with a 'higher-for-longer' interest rate environment.
+- **Minimize Future Rate Hikes:** Front-loading tightening now reduces the risk of having to execute prolonged, unpredictable rate increases later in 2027, providing greater long-term clarity for institutional planning.
+
+## 3. Impact on the General Public: The Loan Squeeze vs. The FD Silver Lining
+
+Monetary policy tightening flows rapidly into consumer finance. Here is how daily budgets, loans, and savings will be reshaped:
+
+### Floating-Rate Loan Borrowers
+
+For borrowers holding floating-rate home loans, personal loans, or vehicle financing linked to the External Benchmark Lending Rate (EBLR), interest rates will rise automatically by 50 basis points.
+
+- **The EMI Impact:** On a ₹50 lakh home loan with a 25-year tenure, a 50-bps interest rate jump (for instance, moving from 8.50% to 9.00%) increases the monthly EMI by roughly ₹1,640 per month.
+- **Tenure Extension Costs:** If a borrower elects to keep their monthly EMI payment constant, the lender will extend the loan tenure. Over the full lifespan of a 25-year loan, that tenure extension can add nearly ₹4.92 lakh in cumulative interest costs.
+- **Affordability Friction:** For middle-income households and first-time buyers, elevated mortgage rates compress borrowing limits, leading to temporary hesitation in residential housing markets.
+
+### Fixed Deposit Savers
+
+Conversely, rate hikes bring strong positive news for conservative savers, retirees, and fixed-deposit (FD) investors. Because commercial credit growth continues to outpace deposit growth, banks must raise deposit tariffs to attract fresh capital. Over the coming weeks, major public and private sector banks will raise interest rates on short-to-medium-term FDs, allowing savers to lock in attractive, risk-free yields.
+
+### Small Businesses & MSMEs
+
+Micro, Small, and Medium Enterprises (MSMEs) rely heavily on floating-rate working-capital facilities, overdraft lines, and short-term equipment loans. A 50-bps rate increase raises overall debt-servicing costs, compelling small business owners to tighten working capital management and defer discretionary capital expenditures.
+
+## 4. The Stock Market Surprise: Why Dalal Street Rallied
+
+Standard economic textbooks suggest that rising interest rates hurt stock market valuations by increasing corporate borrowing costs and raising the discount rates applied to future earnings.
+
+Yet, following the RBI's 50-bps announcement, Indian equity benchmarks posted strong gains: the BSE Sensex rallied over 800 points, while the Nifty Bank index jumped 1.28% (gaining over 810 points).
+
+### Why Did Markets Celebrate?
+
+Equity markets despise prolonged uncertainty far more than they dislike higher rates. Investors feared that a modest 25-bps hike would leave inflation unchecked, forcing the RBI into a long, drawn-out cycle of incremental rate hikes throughout 2027.
+
+By taking bold, front-loaded action, the RBI removed policy ambiguity. Furthermore, the upward revision of FY27 GDP growth to 7.5% reassured investors that corporate earnings fundamentals remain solid despite higher borrowing costs.
+
+## 5. Sector Scorecard & Derivatives Strategy for Traders
+
+For active equity traders, bond managers, and options participants, the RBI's hawkish stance creates clear sectoral divergences:
+
+| Sector | Impact | Why |
+|---|---|---|
+| Large Commercial Banks | Net Positive | Floating-rate loans reprice faster than deposits, expanding Net Interest Margins (NIMs) in the short term. RBI permission to issue general-purpose bonds adds funding flexibility. |
+| Real Estate & Construction | Moderate Headwind | Higher developer financing costs and elevated home loan rates compress profit margins and weigh on mid-segment homebuyer demand. |
+| Automobiles & Discretionary | Moderate Headwind | Retail auto financing becomes costlier, creating temporary demand friction for two-wheelers and entry-level passenger vehicles. |
+| IT Services & Exporters | Relative Winner | Low domestic debt burdens paired with earnings in foreign currency provide a natural hedge against domestic monetary tightening. |
+| NBFCs & Microfinance | Margin Pressure | Non-Banking Financial Companies with fixed-rate loan portfolios face margin compression as their borrowing costs rise faster than customer loan rates. |
+
+### Fixed Income, Debt Markets, and Derivatives
+
+**Bond Yields:** Benchmark 10-year Indian government bond yields rose roughly 8 basis points to trade in the 7.30%–7.40% range. Fixed-income managers are shifting capital toward short-duration debt instruments and corporate paper to capitalize on elevated short-term yields.
+
+**Options Volatility:** The resolution of policy uncertainty triggered an immediate implied volatility (IV) crush in index options, favoring option sellers and calendar spread strategies. Bank Nifty derivatives saw heavy trading volume as traders repositioned around large-cap banking stocks.
+
+## 6. Actionable Checklist: How to Adjust Your Financial Plan
+
+- **Review Your Home Loan Alignment:** Ensure your home loan is directly linked to the EBLR rather than an older benchmark like MCLR, guaranteeing transparent, two-way rate transmission.
+- **Execute Principal Prepayments:** If your monthly cash flow allows, make voluntary lump-sum principal prepayments on your mortgage. Prepaying even a small portion of the principal early neutralizes the tenure expansion caused by the rate hike.
+- **Adopt FD Laddering:** Divide your surplus cash into multiple fixed deposits maturing across 6, 12, and 18 months rather than locking everything into a single maturity today, capturing higher deposit rates as banks adjust tariffs.
+- **Focus on Quality Stock Selection:** In equity portfolios, pivot toward cash-generative, low-debt companies with high Return on Equity (ROE) and strong pricing power that can pass rising costs on to customers.
+
+## Summary
+
+The RBI’s surprise 50-bps rate hike marks a decisive policy pivot. By taking aggressive, front-loaded action to bring headline inflation back toward its 4% target, the central bank is acting to safeguard long-term consumer purchasing power and maintain economic stability. While higher borrowing costs create short-term friction for loan holders and rate-sensitive industries, strong 7.5% GDP growth provides a solid foundation for long-term investors.`,
+  },
+];
 
 // ============================================================
 // NEWS ITEMS

@@ -13,6 +13,7 @@ const departments = [
 const quickLinks = [
   { name: 'Creator Blogs', href: '/blogs' },
   { name: 'News & Insights', href: '/news' },
+  { name: 'Articles', href: '/articles' },
 ];
 
 export default function Footer() {

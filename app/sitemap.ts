@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { blogs } from '@/lib/data';
+import { articles, blogs } from '@/lib/data';
 import { getAllNewsItems } from '@/lib/autoNews';
 import { NEWS_PAGE_SIZE, absoluteUrl, contentDate } from '@/lib/site';
 
@@ -24,6 +24,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.4,
     })),
     { url: absoluteUrl('/blogs'), lastModified: blogs[0] ? lastModified(blogs[0]) : undefined, changeFrequency: 'weekly', priority: 0.8 },
+    { url: absoluteUrl('/articles'), lastModified: articles[0] ? lastModified(articles[0]) : undefined, changeFrequency: 'weekly', priority: 0.8 },
+    ...articles.map(item => ({
+      url: absoluteUrl(`/articles/${item.slug}`),
+      lastModified: lastModified(item),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     ...news.map(item => ({
       url: absoluteUrl(`/news/${item.slug}`),
       lastModified: lastModified(item),

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getNewsCategories } from '@/lib/newsCategories';
 import Image from 'next/image';
 import Link from 'next/link';
-import { blogs } from '@/lib/data';
+import { articles, blogs } from '@/lib/data';
 import { getAllNewsItems } from '@/lib/autoNews';
 import MarketChartsSection from '@/components/MarketChartsSection';
 import { fetchMarketSnapshot } from '@/lib/marketSnapshot';
@@ -21,6 +21,7 @@ export default async function HomePage() {
   const featuredNews = newsItems[0];
   const secondaryNews = newsItems.slice(1, 4);
   const latestBlogs = blogs.slice(0, 3);
+  const [leadArticle, ...moreArticles] = articles;
   const secondaryNewsImages = [
     '/images/news/30th-news-1.png',
     '/images/news/30th-news-2.png',
@@ -146,10 +147,41 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {leadArticle && (
+          <section aria-labelledby="home-articles-title" className="home-articles">
+            <div className="home-section-heading">
+              <div>
+                <p className="home-eyebrow">IN-DEPTH RESEARCH</p>
+                <h2 id="home-articles-title">Articles</h2>
+              </div>
+              <Link href="/articles" className="home-section-link">All articles <span aria-hidden="true">&#8594;</span></Link>
+            </div>
+            <div className="home-articles-grid">
+              <Link href={`/articles/${leadArticle.slug}`} className="home-article-lead">
+                <span className="home-article-kicker">{leadArticle.category}</span>
+                <h3>{leadArticle.title}</h3>
+                <p>{leadArticle.excerpt}</p>
+                <span className="home-article-meta">
+                  {leadArticle.author.name} · {leadArticle.date}{leadArticle.readTime ? ` · ${leadArticle.readTime}` : ''}
+                </span>
+                <span className="home-article-cta">Read the article <span aria-hidden="true">&#8594;</span></span>
+              </Link>
+              {moreArticles.slice(0, 2).map((a) => (
+                <Link href={`/articles/${a.slug}`} className="home-article-card" key={a.id}>
+                  <span className="home-category">{a.category}</span>
+                  <h3>{a.title}</h3>
+                  <span className="home-article-meta">{a.date}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <nav aria-label="More from Derivion" className="home-more-sections">
           <span className="home-more-label">Explore the journal</span>
           <Link href="/blogs">Creator Blogs</Link>
           <Link href="/news">News &amp; Insights</Link>
+          <Link href="/articles">Articles</Link>
         </nav>
       </div>
     </div>

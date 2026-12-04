@@ -7,6 +7,7 @@ import NewsletterSignup from '@/components/NewsletterSignup';
 const navItems = [
   { label: 'Creator Blogs', href: '/blogs' },
   { label: 'News & Insights', href: '/news' },
+  { label: 'Articles', href: '/articles' },
 ];
 
 export default function Navbar() {
