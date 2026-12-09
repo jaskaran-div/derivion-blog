@@ -66,7 +66,7 @@ export default function Navbar() {
               The Hedge Front
             </Link>
 
-            <Link href="/blogs/demystifying-crypto-derivatives-why-perpetual-swaps-rule-the-digital-asset-world" id="navbar-cta" className="da-navbar__cta-btn">
+            <Link href="/blogs/demystifying-cfd-trading-how-leverage-margins-and-risk-management-really-work" id="navbar-cta" className="da-navbar__cta-btn">
               Latest Dispatch →
             </Link>
 
@@ -130,7 +130,7 @@ export default function Navbar() {
                 >
                   <span>{item.label}</span>
                   {item.href === '/blogs' && (
-                    <span className="da-navbar__mobile-badge">5 Dispatches</span>
+                    <span className="da-navbar__mobile-badge">18 Dispatches</span>
                   )}
                 </Link>
               );
@@ -141,7 +141,7 @@ export default function Navbar() {
                 <NewsletterSignup />
               </div>
               <Link
-                href="/blogs/demystifying-crypto-derivatives-why-perpetual-swaps-rule-the-digital-asset-world"
+                href="/blogs/demystifying-cfd-trading-how-leverage-margins-and-risk-management-really-work"
                 className="da-navbar__mobile-cta"
                 onClick={() => setMobileOpen(false)}
               >
