@@ -27,6 +27,11 @@ export interface Article {
   tags: string[];
   featured?: boolean;
   imagePrompt?: string;
+  /** Headline figure shown on the article's cover card, e.g. { label: 'Repo rate', value: '6.00%', change: '+50 bps' }. */
+  keyStat?: { label: string; value: string; change?: string };
+  /** Cover image (path under /public) shown on cards and at the top of the article body. */
+  coverImage?: string;
+  coverAlt?: string;
 }
 
 export interface NewsItem {
@@ -150,6 +155,9 @@ export const articles: Article[] = [
     author: { name: 'ISFT Research Desk', initials: 'IS', role: 'Research Desk', bureau: 'ISFT' },
     date: 'December 4, 2026',
     readTime: '9 min read',
+    keyStat: { label: 'Repo rate', value: '6.00%', change: '+50 bps' },
+    coverImage: '/images/articles/rbi-repo-rate-hike.svg',
+    coverAlt: 'Chart: the RBI repo rate rose 50 bps from 5.50% to 6.00%, while October CPI inflation of 6.09% breached the 6% upper ceiling against a 4% target.',
     tags: ['RBI', 'Repo Rate', 'Monetary Policy', 'Inflation', 'Home Loans', 'Fixed Deposits', 'Bank Nifty', 'Bond Yields'],
     featured: true,
     body: `If you were expecting a routine monetary policy announcement from the Reserve Bank of India (RBI), the Monetary Policy Committee (MPC) delivered a major curveball. In an aggressive move that caught financial markets off guard, RBI Governor Sanjay Malhotra announced a front-loaded 50-basis-point (bps) hike in the benchmark repo rate, raising it from 5.50% to 6.00%.

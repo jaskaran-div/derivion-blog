@@ -6,7 +6,7 @@ type SubscribeResponse = {
   message?: string;
 };
 
-export default function NewsletterSignup({ variant = 'default' }: { variant?: 'default' | 'navbar' }) {
+export default function NewsletterSignup() {
   const inputId = useId();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -54,7 +54,7 @@ export default function NewsletterSignup({ variant = 'default' }: { variant?: 'd
   }
 
   return (
-    <div className={`da-newsletter${variant === 'navbar' ? ' da-newsletter--navbar' : ''}`}>
+    <div className="da-newsletter">
       <form className="da-newsletter__form" onSubmit={handleSubmit}>
         <label className="da-newsletter__label" htmlFor={inputId}>Email address</label>
         <div className="da-newsletter__controls">
@@ -81,53 +81,65 @@ export default function NewsletterSignup({ variant = 'default' }: { variant?: 'd
 
       <style jsx>{`
         .da-newsletter {
-          width: min(100%, 460px);
+          width: 100%;
+          max-width: 480px;
+          justify-self: end;
         }
 
         .da-newsletter__label {
           display: block;
-          margin-bottom: 6px;
-          color: var(--ink-secondary);
-          font-size: 11px;
+          margin-bottom: 10px;
+          color: var(--ds-ink);
+          font-size: 11.5px;
           font-weight: 600;
         }
 
         .da-newsletter__controls {
           display: flex;
+          align-items: center;
           gap: 8px;
+          padding: 5px 5px 5px 20px;
+          border: 1px solid var(--ds-line);
+          border-radius: 999px;
+          background: #ffffff;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .da-newsletter__controls:focus-within {
+          border-color: var(--ds-ink);
+          box-shadow: 0 0 0 4px rgba(31, 79, 216, 0.12);
         }
 
         .da-newsletter__controls input {
+          flex: 1;
           width: 100%;
           min-width: 0;
-          height: 42px;
-          padding: 0 12px;
-          border: 1px solid var(--border-light);
-          border-radius: var(--radius-sm);
-          background: #fff;
-          color: var(--ink-black);
+          height: 40px;
+          border: 0;
+          outline: none;
+          background: transparent;
+          color: var(--ds-ink);
           font-size: 13px;
-        }
-
-        .da-newsletter__controls input:focus {
-          outline: 2px solid var(--ochre);
-          outline-offset: 1px;
         }
 
         .da-newsletter__controls button {
           flex: 0 0 auto;
-          min-width: 112px;
-          padding: 0 16px;
-          border-radius: var(--radius-sm);
-          background: var(--ochre);
+          height: 40px;
+          padding: 0 22px;
+          border-radius: 999px;
+          background: var(--ds-ink);
           color: #fff;
           font-size: 12px;
-          font-weight: 700;
-          transition: background 0.15s ease;
+          font-weight: 500;
+          transition: background 0.15s ease, transform 0.15s ease;
         }
 
         .da-newsletter__controls button:hover:not(:disabled) {
-          background: var(--ochre-dark);
+          background: var(--ds-blue);
+        }
+
+        .da-newsletter__controls button:active:not(:disabled) {
+          transform: scale(0.97);
         }
 
         .da-newsletter__controls button:disabled {
@@ -137,9 +149,9 @@ export default function NewsletterSignup({ variant = 'default' }: { variant?: 'd
 
         .da-newsletter__message {
           min-height: 18px;
-          margin-top: 7px;
-          color: var(--ink-muted);
-          font-size: 10px;
+          margin-top: 10px;
+          color: var(--ds-muted);
+          font-size: 10.5px;
         }
 
         .da-newsletter__message--success {
@@ -150,53 +162,23 @@ export default function NewsletterSignup({ variant = 'default' }: { variant?: 'd
           color: #b91c1c;
         }
 
-        .da-newsletter--navbar {
-          width: 250px;
-          flex: 0 0 250px;
+        @media (max-width: 960px) {
+          .da-newsletter {
+            justify-self: stretch;
+            max-width: none;
+          }
         }
 
-        .da-newsletter--navbar .da-newsletter__label,
-        .da-newsletter--navbar .da-newsletter__message {
-          display: none;
-        }
-
-        .da-newsletter--navbar .da-newsletter__controls {
-          gap: 5px;
-        }
-
-        .da-newsletter--navbar .da-newsletter__controls input {
-          height: 36px;
-          padding: 0 9px;
-          font-size: 11px;
-        }
-
-        .da-newsletter--navbar .da-newsletter__controls button {
-          min-width: 84px;
-          padding: 0 10px;
-          font-size: 11px;
-        }
-
-        .da-newsletter--navbar .da-newsletter__message--success,
-        .da-newsletter--navbar .da-newsletter__message--error {
-          display: block;
-          position: absolute;
-          z-index: 110;
-          margin-top: 6px;
-          padding: 5px 8px;
-          border: 1px solid var(--border-light);
-          border-radius: var(--radius-sm);
-          background: #fff;
-          box-shadow: var(--shadow-card);
-          font-size: 10px;
-        }
-
-        @media (max-width: 420px) {
+        @media (max-width: 400px) {
           .da-newsletter__controls {
             flex-direction: column;
+            align-items: stretch;
+            padding: 6px;
+            border-radius: 20px;
           }
 
-          .da-newsletter__controls button {
-            height: 42px;
+          .da-newsletter__controls input {
+            padding: 0 12px;
           }
         }
       `}</style>

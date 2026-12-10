@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="t d">
+  <title id="t">RBI repo rate hike: 5.50% to 6.00%</title>
+  <desc id="d">Left: the RBI repo rate rose 50 basis points from 5.50% to 6.00%. Right: October CPI inflation of 6.09% breached the RBI's 6% upper tolerance ceiling; the inflation target is 4%.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fc"/>
+      <stop offset="1" stop-color="#e3e9f3"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a6cf0"/>
+      <stop offset="1" stop-color="#1638b8"/>
+    </linearGradient>
+    <linearGradient id="grey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d5dce8"/>
+      <stop offset="1" stop-color="#bcc6d6"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f08a4b"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0b1220" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#bg)"/>
+
+  <g font-family="Inter, 'Segoe UI', Arial, Helvetica, sans-serif">
+    <!-- Header -->
+    <text x="64" y="84" fill="#1f4fd8" font-size="17" font-weight="600" letter-spacing="2.4">RESERVE BANK OF INDIA · MONETARY POLICY</text>
+    <text x="64" y="134" fill="#0b1220" font-size="40" font-weight="700" letter-spacing="-0.5">A front-loaded <tspan font-style="italic" font-weight="500">50 bps</tspan> hike to 6.00%</text>
+
+    <!-- Panel 1: repo rate -->
+    <g filter="url(#sh)">
+      <rect x="64" y="176" width="520" height="480" rx="28" fill="#ffffff"/>
+    </g>
+    <text x="100" y="226" fill="#687286" font-size="16" font-weight="600" letter-spacing="1.6">BENCHMARK REPO RATE</text>
+
+    <!-- baseline at y=600; scale: 0% -> 600, 7% -> 280 (45.7px per 1%) -->
+    <line x1="100" y1="600" x2="548" y2="600" stroke="#e4e8ef" stroke-width="2"/>
+    <line x1="100" y1="325.7" x2="548" y2="325.7" stroke="#c9d0db" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+    <!-- 5.50% bar: height 251.4 -->
+    <rect x="150" y="348.6" width="130" height="251.4" rx="16" fill="url(#grey)"/>
+    <text x="215" y="330" text-anchor="middle" fill="#2b3445" font-size="30" font-weight="600">5.50%</text>
+    <text x="215" y="634" text-anchor="middle" fill="#687286" font-size="17" font-weight="500">Before</text>
+
+    <!-- 6.00% bar: height 274.3 -->
+    <rect x="368" y="325.7" width="130" height="274.3" rx="16" fill="url(#blue)"/>
+    <text x="433" y="306" text-anchor="middle" fill="#0b1220" font-size="34" font-weight="700">6.00%</text>
+    <text x="433" y="634" text-anchor="middle" fill="#0b1220" font-size="17" font-weight="600">After</text>
+
+    <!-- change pill -->
+    <rect x="268" y="236" width="120" height="40" rx="20" fill="#e9effd"/>
+    <text x="328" y="262" text-anchor="middle" fill="#1f4fd8" font-size="18" font-weight="700">+50 bps</text>
+
+    <!-- Panel 2: CPI vs band -->
+    <g filter="url(#sh)">
+      <rect x="616" y="176" width="520" height="480" rx="28" fill="#ffffff"/>
+    </g>
+    <text x="652" y="226" fill="#687286" font-size="16" font-weight="600" letter-spacing="1.6">OCTOBER CPI INFLATION</text>
+
+    <!-- same scale: baseline 600, 45.7px per 1% -->
+    <line x1="652" y1="600" x2="1100" y2="600" stroke="#e4e8ef" stroke-width="2"/>
+
+    <!-- 6% ceiling at y=325.8 -->
+    <line x1="652" y1="325.8" x2="1100" y2="325.8" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="1100" y="314" text-anchor="end" fill="#c2410c" font-size="15" font-weight="600">6% upper ceiling</text>
+
+    <!-- 4% target at y=417.2 -->
+    <line x1="652" y1="417.2" x2="1100" y2="417.2" stroke="#1f4fd8" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="1100" y="405" text-anchor="end" fill="#1f4fd8" font-size="15" font-weight="600">4% target</text>
+
+    <!-- 6.09% bar: height 278.3 -->
+    <rect x="720" y="321.7" width="150" height="278.3" rx="16" fill="url(#hot)"/>
+    <text x="795" y="300" text-anchor="middle" fill="#0b1220" font-size="34" font-weight="700">6.09%</text>
+    <text x="795" y="634" text-anchor="middle" fill="#0b1220" font-size="17" font-weight="600">CPI, Oct</text>
+
+    <text x="900" y="500" fill="#2b3445" font-size="18" font-weight="500">
+      <tspan x="900" dy="0">Above the</tspan>
+      <tspan x="900" dy="26">tolerance band</tspan>
+      <tspan x="900" dy="26" font-style="italic" fill="#687286">first breach in</tspan>
+      <tspan x="900" dy="26" font-style="italic" fill="#687286">two years</tspan>
+    </text>
+  </g>
+</svg>

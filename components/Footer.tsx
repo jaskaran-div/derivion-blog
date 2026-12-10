@@ -1,6 +1,7 @@
-'use client';
 import Link from 'next/link';
 import NewsletterSignup from '@/components/NewsletterSignup';
+import { ArrowUpRight, BtnLabel } from '@/components/DsIcons';
+import BackToTop from '@/components/BackToTop';
 
 const departments = [
   { name: 'The Hedge Front', href: '/blogs' },
@@ -18,247 +19,87 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="da-footer">
-      <div className="container">
-        <div className="da-footer__grid">
-          {/* Col 1: Brand */}
-          <div className="da-footer__col-brand">
-            <Link href="/" className="da-footer__brand-title">
-              DERIVIONACADEMY.IN
-            </Link>
-            <p className="da-footer__brand-desc">
-              Market briefings, regulatory explainers and trading education from the ISFT research desk.
-            </p>
-          </div>
-
-          {/* Col 2: The Hedge Front Desks */}
-          <div className="da-footer__col">
-            <div className="da-footer__heading">
-              Active Desks
-            </div>
-            <ul className="da-footer__list">
-              {departments.map((d) => (
-                <li key={d.name}>
-                  <Link href={d.href} className="da-footer__link">
-                    {d.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Sections */}
-          <div className="da-footer__col">
-            <div className="da-footer__heading">
-              Chronicle Verticals
-            </div>
-            <ul className="da-footer__list">
-              {quickLinks.map((q) => (
-                <li key={q.name}>
-                  <Link href={q.href} className="da-footer__link">
-                    {q.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Contact */}
-          <div className="da-footer__col">
-            <div className="da-footer__heading">
-              Contact
-            </div>
-            <p className="da-footer__reg-desc">
-              Commentary and education only, not investment advice. Neither DerivionAcademy nor ISFT is a SEBI-registered Investment Adviser or Research Analyst.
-            </p>
-            <div className="da-footer__card">
-              <div className="da-footer__card-title">
-                ISFT research desk
-              </div>
-              <div className="da-footer__card-email">
-                info@derivion.in
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <section className="da-footer__newsletter" aria-labelledby="da-newsletter-title">
+    <footer className="ds ds-footer">
+      <div className="ds-container">
+        <section id="newsletter" className="ds-newsletter" aria-labelledby="ds-newsletter-title">
           <div>
-            <p className="da-footer__newsletter-kicker">THE HEDGE FRONT / WEEKLY BRIEFING</p>
-            <h2 id="da-newsletter-title">Market intelligence, delivered.</h2>
-            <p>Get our latest analysis in your inbox every Friday.</p>
+            <p className="ds-eyebrow">The Hedge Front / Weekly briefing</p>
+            <h2 id="ds-newsletter-title" className="ds-serif ds-newsletter__title">
+              Market intelligence, <em>delivered.</em>
+            </h2>
+            <p className="ds-newsletter__sub">Get our latest analysis in your inbox every Friday.</p>
           </div>
           <NewsletterSignup />
         </section>
 
-        {/* Bottom Bar */}
-        <div className="da-footer__bottom">
-          <div>
-            © {new Date().getFullYear()} DERIVIONACADEMY.IN. All rights reserved.
+        <div className="ds-footer__panel">
+          <div className="ds-footer__top">
+            <span className="ds-footer__badge">
+              <span className="ds-dot" aria-hidden="true" />
+              The Hedge Front · Powered by ISFT
+            </span>
+            <BackToTop />
           </div>
-          <div>
-            THE HEDGE FRONT · POWERED BY ISFT
+
+          <Link href="/" className="ds-serif ds-footer__wordmark" aria-label="DerivionAcademy home">
+            DerivionAcademy
+          </Link>
+
+          <p className="ds-serif ds-footer__tagline">
+            Market briefings, regulatory explainers and trading education <em>from the ISFT research desk.</em>
+          </p>
+
+          <div className="ds-footer__cols">
+            <div className="ds-footer__col">
+              <h3 className="ds-footer__heading">Active desks</h3>
+              <ul className="ds-footer__list">
+                {departments.map((d) => (
+                  <li key={d.name}><Link href={d.href}>{d.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="ds-footer__col">
+              <h3 className="ds-footer__heading">Chronicle verticals</h3>
+              <ul className="ds-footer__list">
+                {quickLinks.map((q) => (
+                  <li key={q.name}><Link href={q.href}>{q.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="ds-footer__col">
+              <h3 className="ds-footer__heading">Contact</h3>
+              <ul className="ds-footer__list">
+                <li className="ds-footer__text">ISFT research desk</li>
+                <li>
+                  <a href="mailto:info@derivion.in" className="ds-footer__mail">
+                    info@derivion.in <ArrowUpRight size={10} />
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="ds-footer__col">
+              <h3 className="ds-footer__heading">Weekly briefing</h3>
+              <p className="ds-footer__text" style={{ marginBottom: 14 }}>
+                Get our latest analysis in your inbox every Friday.
+              </p>
+              <a href="#newsletter" className="ds-btn">
+                <BtnLabel>Subscribe</BtnLabel>
+              </a>
+            </div>
+          </div>
+
+          <div className="ds-footer__bottom">
+            <p>
+              Commentary and education only, not investment advice. Neither DerivionAcademy nor ISFT is a
+              SEBI-registered Investment Adviser or Research Analyst.
+            </p>
+            <p>© {new Date().getFullYear()} DERIVIONACADEMY.IN. All rights reserved.</p>
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .da-footer {
-          background: #ffffff;
-          border-top: 1px solid var(--border-light);
-          margin-top: 60px;
-          padding: clamp(36px, 5vw, 56px) 0 24px;
-        }
-
-        .da-footer__grid {
-          display: grid;
-          grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
-          gap: clamp(24px, 3.5vw, 44px);
-          padding-bottom: clamp(24px, 4vw, 40px);
-          border-bottom: 1px solid var(--border-light);
-        }
-
-        .da-footer__brand-title {
-          font-size: clamp(16px, 2vw, 18px);
-          font-weight: 800;
-          color: #0f172a;
-          letter-spacing: 0.02em;
-          display: inline-block;
-          margin-bottom: 12px;
-        }
-
-        .da-footer__brand-desc {
-          font-size: 12px;
-          color: var(--ink-secondary);
-          line-height: 1.65;
-          max-width: 320px;
-          margin-bottom: 16px;
-        }
-
-        .da-footer__heading {
-          font-size: 10px;
-          letter-spacing: 0.12em;
-          font-weight: 700;
-          color: var(--ink-muted);
-          text-transform: uppercase;
-          margin-bottom: 14px;
-        }
-
-        .da-footer__list {
-          display: flex;
-          flex-direction: column;
-          gap: 9px;
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-
-        .da-footer__link {
-          font-size: 12px;
-          color: var(--ink-secondary);
-          transition: color 0.15s ease;
-        }
-
-        .da-footer__link:hover {
-          color: var(--ink-black);
-        }
-
-        .da-footer__reg-desc {
-          font-size: 12px;
-          color: var(--ink-secondary);
-          line-height: 1.6;
-          margin-bottom: 14px;
-        }
-
-        .da-footer__card {
-          background: #f8fafc;
-          border: 1px solid var(--border-light);
-          border-radius: var(--radius-md);
-          padding: 12px 14px;
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-        }
-
-        .da-footer__card-title {
-          font-size: 10.5px;
-          font-weight: 700;
-          color: #0f172a;
-        }
-
-        .da-footer__card-email {
-          font-size: 11px;
-          color: var(--ochre-dark);
-          font-weight: 600;
-        }
-
-        .da-footer__newsletter {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 28px;
-          padding: 24px;
-          margin: 28px 0 4px;
-          border: 1px solid var(--border-light);
-          border-radius: var(--radius-lg);
-          background: var(--bg-subtle);
-        }
-
-        .da-footer__newsletter-kicker {
-          margin-bottom: 5px;
-          color: var(--ochre-dark);
-          font-size: 9px;
-          font-weight: 700;
-          letter-spacing: 0.12em;
-        }
-
-        .da-footer__newsletter h2 {
-          margin-bottom: 4px;
-          color: var(--ink-black);
-          font-size: 19px;
-          line-height: 1.3;
-        }
-
-        .da-footer__newsletter p:last-child {
-          color: var(--ink-secondary);
-          font-size: 12px;
-        }
-
-        .da-footer__bottom {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding-top: 20px;
-          font-size: 10.5px;
-          color: var(--ink-muted);
-          flex-wrap: wrap;
-          gap: 12px;
-        }
-
-        @media (max-width: 992px) {
-          .da-footer__grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-          }
-        }
-
-        @media (max-width: 580px) {
-          .da-footer__grid {
-            grid-template-columns: 1fr;
-            gap: 28px;
-          }
-          .da-footer__newsletter {
-            align-items: stretch;
-            flex-direction: column;
-            gap: 16px;
-            padding: 20px;
-          }
-          .da-footer__bottom {
-            flex-direction: column;
-            align-items: flex-start;
-          }
-        }
-      `}</style>
     </footer>
   );
 }

@@ -53,14 +53,8 @@ export default function NewsletterUnsubscribe({ token }: { token: string }) {
             type="button"
             onClick={unsubscribe}
             disabled={isSubmitting}
-            style={{
-              borderRadius: 8,
-              background: 'var(--ochre)',
-              color: '#fff',
-              padding: '12px 18px',
-              fontWeight: 700,
-              opacity: isSubmitting ? 0.7 : 1,
-            }}
+            className="ds-btn ds-btn--plain"
+            style={{ opacity: isSubmitting ? 0.7 : 1 }}
           >
             {isSubmitting ? 'Unsubscribing…' : 'Yes, unsubscribe me'}
           </button>
@@ -71,20 +65,13 @@ export default function NewsletterUnsubscribe({ token }: { token: string }) {
               setMessage('No changes were made. You will continue receiving the weekly newsletter.');
             }}
             disabled={isSubmitting}
-            style={{
-              borderRadius: 8,
-              background: 'transparent',
-              color: 'var(--ink-secondary)',
-              padding: '12px 18px',
-              fontWeight: 700,
-              border: '1px solid var(--border-light)',
-            }}
+            className="ds-btn ds-btn--plain ds-btn--ghost"
           >
             No, keep me subscribed
           </button>
         </div>
       )}
-      {message && <p role="status" style={{ marginTop: 12, color: 'var(--ink-secondary)' }}>{message}</p>}
+      {message && <p role="status" style={{ marginTop: 12, color: 'var(--ds-ink-2)', fontSize: 13 }}>{message}</p>}
     </div>
   );
 }

@@ -7,30 +7,36 @@ import { NEWS_PAGE_SIZE } from '@/lib/site';
 export default function NewsListing({ items, page }: { items: NewsItem[]; page: number }) {
   const totalPages = Math.max(1, Math.ceil(items.length / NEWS_PAGE_SIZE));
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh', padding: '36px 0 80px' }}>
-      <div className="container">
-
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--ink-muted)', marginBottom: '20px' }}>
-          <Link href="/">Home</Link> <span>›</span>
+    <div className="ds ds-page">
+      <div className="ds-container">
+        <nav aria-label="Breadcrumb" className="ds-crumbs">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
           {page > 1 ? (
             <>
-              <Link href="/news">News &amp; Insights</Link> <span>›</span>
-              <span style={{ color: 'var(--ink-black)', fontWeight: 600 }}>Page {page}</span>
+              <Link href="/news">News &amp; Insights</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Page {page}</span>
             </>
           ) : (
-            <span style={{ color: 'var(--ink-black)', fontWeight: 600 }}>News &amp; Insights</span>
+            <span aria-current="page">News &amp; Insights</span>
           )}
-        </div>
+        </nav>
 
-        {/* Page Header */}
-        <div style={{ marginBottom: '32px' }}>
-          <div className="eyebrow-text">DAILY MARKET BRIEFINGS</div>
-          <h1 className="page-title">News &amp; Insights{page > 1 ? ` – Page ${page} of ${totalPages}` : ''}</h1>
-          <p className="page-subtitle">
-            Regulatory developments, central bank communications and market commentary from the ISFT research desk.
-          </p>
-        </div>
+        <header className="ds-page-head" style={{ paddingTop: 20 }}>
+          <div>
+            <p className="ds-eyebrow">Daily market briefings</p>
+            <h1 className="ds-serif ds-display">
+              News &amp; <em>insights</em>
+            </h1>
+          </div>
+          <div className="ds-page-head__aside">
+            <p className="ds-page-head__note">
+              Regulatory developments, central bank communications and market commentary from the ISFT research desk.
+            </p>
+            {page > 1 && <p className="ds-page-head__date">Page {page} of {totalPages}</p>}
+          </div>
+        </header>
 
         <NewsFeed items={items} page={page} />
       </div>

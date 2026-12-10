@@ -3,7 +3,9 @@ import { getNewsCategories } from '@/lib/newsCategories';
 import Image from 'next/image';
 import Link from 'next/link';
 import { newsItems, type NewsItem } from '@/lib/data';
-import { findNewsItem, type AutomatedNewsItem } from '@/lib/autoNews';
+import { findNewsItem, getAllNewsItems, type AutomatedNewsItem } from '@/lib/autoNews';
+import { BtnLabel } from '@/components/DsIcons';
+import { AuthorAvatar } from '@/components/BrandLogo';
 import { DEFAULT_OG_IMAGE, PUBLISHER_NAME, absoluteUrl, firstBodyImage, isoDate, jsonLd, seoTitle } from '@/lib/site';
 import { SIDEBAR_MARKET_IDS, fetchMarketSnapshot, formatSnapshotTime, sourceSummary, toMarketLevels } from '@/lib/marketSnapshot';
 import type { Metadata } from 'next';
@@ -276,268 +278,238 @@ export default async function NewsDetailPage({ params }: { params: Promise<Param
   if (!item) notFound();
   // Automated posts carry HTML the backend already sanitized; it is rendered as-is, not as Markdown.
   const bodyHtml = 'bodyHtml' in item ? item.bodyHtml : undefined;
-  const marketSnapshot = await fetchMarketSnapshot();
+  const [marketSnapshot, allNews] = await Promise.all([fetchMarketSnapshot(), getAllNewsItems()]);
   const marketLevels = toMarketLevels(marketSnapshot, SIDEBAR_MARKET_IDS);
   const marketStatus = marketSnapshot?.status ?? 'unavailable';
   const marketUpdatedAt = formatSnapshotTime(marketSnapshot?.snapshotUpdatedAt ?? null);
+  const moreNews = allNews.filter((n) => n.slug !== item.slug).slice(0, 4);
 
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh', padding: '36px 0 80px' }}>
+    <div className="ds ds-page news-detail">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(newsArticleSchema(item)) }} />
-      <div className="container">
+      <div className="ds-container">
+        <nav aria-label="Breadcrumb" className="ds-crumbs">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/news">News &amp; Insights</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{item.category}</span>
+        </nav>
 
-        {/* Breadcrumb */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--ink-muted)', marginBottom: '24px' }}>
-          <Link href="/">Home</Link> <span>›</span>
-          <Link href="/news" style={{ color: 'var(--ochre-dark)', fontWeight: 600 }}>News & Insights</Link> <span>›</span>
-          <span style={{ color: 'var(--ink-black)' }}>{item.category}</span>
-        </div>
+        <header className="ds-detail-head">
+          <div className="ds-tags-row">
+            {getNewsCategories(item).map(category => (
+              <span key={category} className="ds-tag">{category}</span>
+            ))}
+            {item.dataTag && <span className="ds-tag ds-tag--line">{item.dataTag}</span>}
+          </div>
+          <h1 className="ds-serif ds-detail-title">{item.title}</h1>
+          <p className="ds-detail-dek">{item.excerpt}</p>
+          <div className="ds-detail-byline">
+            <span className="ds-byline">
+              <AuthorAvatar author={item.author} />
+              <span>
+                <span className="ds-detail-byline__name" style={{ display: 'block' }}>{item.author.name}</span>
+                <span className="ds-detail-byline__role">{item.author.role} · {item.author.bureau}</span>
+              </span>
+            </span>
+            <span className="ds-detail-byline__role">{item.date}</span>
+          </div>
+        </header>
 
-        {/* Main 2-Column Layout */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '32px', alignItems: 'start' }} className="news-detail-grid">
-
-          {/* ── MAIN ARTICLE ── */}
-          <article style={{ background: '#ffffff', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', boxShadow: 'var(--shadow-card)' }}>
-
+        <div className="news-detail-grid">
+          <article className="ds-card news-detail-article">
             {item.coverImage && !bodyHtml && !item.body.includes(item.coverImage) && (
-              <Image
-                src={item.coverImage}
-                alt={`${item.title} cover image`}
-                width={1536}
-                height={1024}
-                priority
-                style={{ display: 'block', width: '100%', height: 'clamp(220px, 40vw, 440px)', objectFit: 'cover' }}
-              />
+              <div className="news-detail-cover">
+                <Image
+                  src={item.coverImage}
+                  alt={`${item.title} cover image`}
+                  width={1536}
+                  height={1024}
+                  priority
+                  style={{ display: 'block', width: '100%', height: 'clamp(220px, 40vw, 440px)', objectFit: 'cover' }}
+                />
+              </div>
             )}
 
-            {/* Article Header Banner */}
-            <div style={{ background: 'var(--navy-deep)', padding: 'clamp(24px,4vw,40px)', color: '#ffffff' }}>
-              {/* Category + Tag */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', flexWrap: 'wrap' }}>
-                {getNewsCategories(item).map(category => (
-                  <span key={category} style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)', color: '#93c5fd', padding: '4px 12px', borderRadius: '999px' }}>
-                    {category}
-                  </span>
-                ))}
-                {item.dataTag && (
-                  <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.1em', background: '#2563eb', color: '#ffffff', padding: '4px 10px', borderRadius: '999px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#7dd3fc', display: 'inline-block', animation: 'pulse 1.5s infinite' }} />
-                    {item.dataTag}
-                  </span>
-                )}
+            {item.tags.length > 0 && (
+              <div className="ds-tags-row news-detail-tags">
+                {item.tags.map(tag => <span key={tag} className="ds-tag ds-tag--line">{tag}</span>)}
               </div>
+            )}
 
-              {/* Title */}
-              <h1 style={{ fontSize: 'clamp(22px,3vw,32px)', fontWeight: 800, color: '#f8fafc', lineHeight: 1.2, marginBottom: '16px', letterSpacing: '-0.01em' }}>
-                {item.title}
-              </h1>
-
-              {/* Excerpt */}
-              <p style={{ fontSize: '13.5px', color: '#94a3b8', lineHeight: 1.65, marginBottom: '20px', maxWidth: '680px' }}>
-                {item.excerpt}
-              </p>
-
-              {/* Author + Date row */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.1)', flexWrap: 'wrap' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#1d4ed8', border: '2px solid rgba(255,255,255,0.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 800, flexShrink: 0 }}>
-                    {item.author.initials}
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#f1f5f9' }}>{item.author.name}</div>
-                    <div style={{ fontSize: '10px', color: '#64748b' }}>{item.author.role} · {item.author.bureau}</div>
-                  </div>
-                </div>
-                <div style={{ marginLeft: 'auto', fontSize: '10.5px', color: '#64748b', fontWeight: 600 }}>
-                  {item.date}
-                </div>
-              </div>
-            </div>
-
-            {/* Tags row */}
-            <div style={{ padding: '14px 32px', background: '#fafbfc', borderBottom: '1px solid var(--border-light)', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              {item.tags.map(tag => (
-                <span key={tag} style={{ fontSize: '9.5px', fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '3px 10px', borderRadius: '999px', letterSpacing: '0.04em' }}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Body */}
-            <div style={{ padding: 'clamp(24px,4vw,40px)' }}>
+            <div className="news-detail-body">
               {bodyHtml !== undefined
                 ? <div className="auto-news-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
                 : renderMarkdown(item.body)}
-              <p role="note" style={{ marginTop: '28px', paddingTop: '16px', borderTop: '1px solid var(--border-light)', fontSize: '11.5px', lineHeight: 1.6, color: '#64748b' }}>
+              <p role="note" className="news-detail-disclaimer">
                 <strong>Disclaimer:</strong> This briefing is market commentary for education and information only. It is not investment, trading or financial advice, and it is not a recommendation to buy or sell any security or derivative. Neither DerivionAcademy nor ISFT is registered with SEBI as an Investment Adviser or Research Analyst. Trading derivatives carries a high risk of loss.
               </p>
             </div>
 
-            {/* Footer */}
-            <div style={{ padding: '20px 32px', background: '#f8fafc', borderTop: '1px solid var(--border-light)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-              <div style={{ fontSize: '10.5px', color: '#64748b' }}>
-                Published by <strong style={{ color: '#0f172a' }}>{item.author.name}</strong> on {item.date}
-              </div>
-              <Link href="/news" style={{ fontSize: '11.5px', fontWeight: 700, color: '#1d4ed8' }}>
-                ← All Dispatches
-              </Link>
+            <div className="news-detail-foot">
+              <span>Published by <strong>{item.author.name}</strong> on {item.date}</span>
+              <Link href="/news" className="ds-link-underline">All dispatches</Link>
             </div>
           </article>
 
-          {/* ── RIGHT SIDEBAR ── */}
-          <aside style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-
-            {/* Quick Summary Card */}
-            <div style={{ background: '#ffffff', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-md)', padding: '20px', boxShadow: 'var(--shadow-card)' }}>
-              <div style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#2563eb', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#2563eb', display: 'inline-block' }} />
-                KEY MARKET LEVELS
-              </div>
+          <aside className="news-detail-aside">
+            {/* Key market levels: every figure comes from the backend's stored snapshot. */}
+            <section className="ds-card news-side-card" aria-labelledby="side-market-title">
+              <p className="ds-market__eyebrow">Daily reference rates</p>
+              <h2 id="side-market-title" className="ds-serif news-side-title">Key market levels</h2>
               {marketStatus !== 'ok' && (
-                <div style={{ fontSize: '9.5px', fontWeight: 600, color: marketStatus === 'partial' ? '#64748b' : '#b45309', marginBottom: '10px' }}>
+                <p className="ds-market__note">
                   {marketStatus === 'unavailable'
                     ? 'Market data is currently unavailable.'
                     : marketStatus === 'stale'
                       ? 'Stale: the scheduled update has not succeeded recently.'
                       : 'Some values are unavailable or could not be refreshed.'}
-                </div>
+                </p>
               )}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {marketLevels.map((marketItem, i) => {
-                  const isUnavailable = marketItem.up === null;
-
+              <ul className="ds-quotes">
+                {marketLevels.map((m) => {
+                  const available = m.numericValue !== null;
+                  const tone = m.up === true ? 'ds-up' : m.up === false ? 'ds-down' : 'ds-flat';
                   return (
-                    <div
-                      key={marketItem.id}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: '12px',
-                        paddingBottom: '8px',
-                        borderBottom:
-                          i < marketLevels.length - 1
-                            ? '1px solid #f1f5f9'
-                            : 'none',
-                      }}
-                    >
-                      <div style={{ fontSize: '11px', color: '#475569' }}>
-                        {marketItem.label}
-                      </div>
-
-                      <div style={{ textAlign: 'right' }}>
-                        <div style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a' }}>
-                          {marketItem.value}
+                    <li key={m.id} className="news-side-quote">
+                      <div style={{ minWidth: 0 }}>
+                        <div className="ds-quote__name">
+                          {m.label}
+                          {m.stale && <span className="ds-stale">STALE</span>}
                         </div>
-
-                        <div
-                          style={{
-                            fontSize: '9.5px',
-                            color: isUnavailable
-                              ? '#64748b'
-                              : marketItem.up
-                                ? '#16a34a'
-                                : '#dc2626',
-                            fontWeight: 600,
-                          }}
-                        >
-                          {marketItem.change}
-                        </div>
-
-                        {marketItem.dataDate && (
-                          <div style={{ fontSize: '9px', color: marketItem.stale ? '#b45309' : '#94a3b8', marginTop: '3px' }}>
-                            Data date: {marketItem.dataDate}
-                            {marketItem.sourceStatus === 'provisional' ? ' · provisional' : ''}
-                            {marketItem.stale ? ' · stale' : ''}
+                        {m.dataDate && (
+                          <div className="ds-quote__sub">
+                            Data date: {m.dataDate}{m.sourceStatus === 'provisional' ? ' · provisional' : ''}
                           </div>
                         )}
                       </div>
-                    </div>
+                      <div style={{ textAlign: 'right' }}>
+                        <div className={`ds-quote__value${available ? '' : ' ds-quote__value--na'}`} style={{ fontSize: available ? 15 : 11 }}>
+                          {available ? m.value : 'Unavailable'}
+                        </div>
+                        {available && (
+                          <div className={`ds-quote__change ${tone}`}>
+                            {m.up === true ? '▲ ' : m.up === false ? '▼ ' : ''}{m.change.replace(' vs previous close', '')}
+                          </div>
+                        )}
+                      </div>
+                    </li>
                   );
                 })}
-
-                <div style={{ fontSize: '9px', color: '#64748b', paddingTop: '4px' }}>
-                  Source:{' '}
-                  <a
-                    href="https://snapdata.dev/docs/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: '#2563eb' }}
-                  >
-                    SnapData
-                  </a>
-                  {sourceSummary(marketSnapshot, SIDEBAR_MARKET_IDS)}
-                  {' · '}Daily closing and benchmark values, not live quotes.
-                  {marketUpdatedAt && <> Snapshot updated {marketUpdatedAt}.</>}
-                </div>
-              </div>
-            </div>
-
-            {/* Central Bank Watch */}
-            <div style={{ background: 'var(--navy-deep)', borderRadius: 'var(--radius-md)', padding: '20px', color: '#ffffff' }}>
-              <div style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#93c5fd', marginBottom: '14px' }}>
-                CENTRAL BANK WATCH
-              </div>
-              {[
-                { bank: 'US Fed (FOMC)', action: '25bps HIKE', status: 'Unanimous', color: '#ef4444' },
-                { bank: 'BOE (MPC)', action: 'HOLD — unch', status: '6-3 vote exp.', color: '#f59e0b' },
-                { bank: 'BOJ', action: 'Monitoring Yen', status: 'Higher bar', color: '#94a3b8' },
-                { bank: 'ECB', action: 'Watching CPI', status: 'Dove signals', color: '#22c55e' },
-              ].map((cb, i) => (
-                <div key={i} style={{ paddingBottom: '12px', marginBottom: '12px', borderBottom: i < 3 ? '1px solid rgba(255,255,255,0.07)' : 'none' }}>
-                  <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#f1f5f9' }}>{cb.bank}</div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 800, color: cb.color }}>{cb.action}</span>
-                    <span style={{ fontSize: '9.5px', color: '#64748b' }}>{cb.status}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Today's Events Mini Calendar */}
-            <div style={{ background: '#ffffff', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-md)', padding: '20px', boxShadow: 'var(--shadow-card)' }}>
-              <div style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#64748b', marginBottom: '12px' }}>
-                TODAY — KEY EVENTS
-              </div>
-              {[
-                { time: '10:00', label: 'EUR CPI Final', flag: '🇪🇺' },
-                { time: '12:00', label: 'BOE Rate Decision', flag: '🇬🇧', hot: true },
-                { time: '13:30', label: 'US Jobless + Philly Fed', flag: '🇺🇸', hot: true },
-                { time: '15:00', label: 'US Pending Home Sales', flag: '🇺🇸' },
-              ].map((e, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingBottom: '10px', marginBottom: '10px', borderBottom: i < 3 ? '1px solid #f1f5f9' : 'none' }}>
-                  <div style={{ fontSize: '10px', fontWeight: 700, color: '#475569', width: '38px', flexShrink: 0 }}>{e.time}</div>
-                  <div style={{ flex: 1, fontSize: '11px', color: e.hot ? '#0f172a' : '#475569', fontWeight: e.hot ? 700 : 500 }}>
-                    {e.flag} {e.label}
-                  </div>
-                  {e.hot && <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#ef4444', flexShrink: 0 }} />}
-                </div>
-              ))}
-            </div>
-
-            {/* Explore Blogs CTA */}
-            <div style={{ background: 'var(--ochre-bg)', border: '1px solid var(--ochre-border)', borderRadius: 'var(--radius-md)', padding: '18px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#1d4ed8', marginBottom: '6px' }}>The Hedge Front</div>
-              <p style={{ fontSize: '11.5px', color: '#3730a3', lineHeight: 1.55, marginBottom: '12px' }}>
-                Deep-dive dispatches on derivatives, forex regulations & quantitative intelligence.
+              </ul>
+              <p className="ds-market__disclaimer">
+                Source:{' '}
+                <a href="https://snapdata.dev/docs/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ds-blue)' }}>SnapData</a>
+                {sourceSummary(marketSnapshot, SIDEBAR_MARKET_IDS)}
+                {' · '}Daily closing and benchmark values, not live quotes.
+                {marketUpdatedAt && <> Snapshot updated {marketUpdatedAt}.</>}
               </p>
-              <Link href="/blogs" style={{ display: 'block', textAlign: 'center', background: '#1d4ed8', color: '#fff', fontSize: '11px', fontWeight: 700, padding: '9px 16px', borderRadius: '999px', textDecoration: 'none' }}>
-                Read Dispatches →
+            </section>
+
+            {moreNews.length > 0 && (
+              <section className="ds-card news-side-card" aria-labelledby="side-more-title">
+                <p className="ds-market__eyebrow">Updated daily</p>
+                <h2 id="side-more-title" className="ds-serif news-side-title">Latest dispatches</h2>
+                <ul className="news-side-list">
+                  {moreNews.map((n) => (
+                    <li key={n.id}>
+                      <Link href={`/news/${n.slug}`}>
+                        <span className="news-side-list__date">{n.date}</span>
+                        <span className="news-side-list__title">{n.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/news" className="ds-link-underline" style={{ alignSelf: 'flex-start' }}>All news</Link>
+              </section>
+            )}
+
+            <section className="news-side-cta">
+              <p className="ds-eyebrow">The Hedge Front</p>
+              <p className="ds-serif news-side-cta__title">Deep-dive dispatches on derivatives, forex regulation &amp; <em>market structure.</em></p>
+              <Link href="/blogs" className="ds-btn">
+                <BtnLabel>Read the columns</BtnLabel>
               </Link>
-            </div>
+            </section>
           </aside>
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 900px) {
-          .news-detail-grid {
-            grid-template-columns: 1fr !important;
-          }
+        .news-detail-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 320px;
+          gap: 24px;
+          align-items: start;
+        }
+        .news-detail-article { overflow: hidden; }
+        .news-detail-cover { padding: 12px 12px 0; }
+        .news-detail-cover img { border-radius: 16px; }
+        .news-detail-tags { padding: 18px clamp(20px, 4vw, 40px) 0; }
+        .news-detail-body { padding: clamp(20px, 4vw, 40px); }
+        .news-detail-disclaimer {
+          margin-top: 28px;
+          padding-top: 16px;
+          border-top: 1px solid var(--ds-line);
+          color: var(--ds-muted);
+          font-size: 11.5px;
+          line-height: 1.6;
+        }
+        .news-detail-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 12px;
+          padding: 18px clamp(20px, 4vw, 40px);
+          border-top: 1px solid var(--ds-line);
+          background: var(--ds-panel-2);
+          color: var(--ds-muted);
+          font-size: 11px;
+        }
+        .news-detail-foot strong { color: var(--ds-ink); }
+        .news-detail-aside {
+          position: sticky;
+          top: 96px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .news-side-card { display: flex; flex-direction: column; padding: 22px; }
+        .news-side-title { margin: 8px 0 6px; font-size: 21px; line-height: 1.15; }
+        .news-side-quote {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--ds-line);
+        }
+        .news-side-quote:last-child { border-bottom: 0; }
+        .news-side-list { list-style: none; margin: 6px 0 16px; padding: 0; }
+        .news-side-list li { border-bottom: 1px solid var(--ds-line); }
+        .news-side-list a { display: block; padding: 12px 0; }
+        .news-side-list__date { display: block; color: var(--ds-muted); font-size: 10px; margin-bottom: 4px; }
+        .news-side-list__title { display: block; color: var(--ds-ink); font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+        .news-side-list a:hover .news-side-list__title { color: var(--ds-blue-deep); }
+        .news-side-cta {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+          padding: 24px 22px;
+          border-radius: var(--ds-radius);
+          background: var(--ds-panel);
+        }
+        .news-side-cta__title { margin-bottom: 16px; font-size: 18px; line-height: 1.3; color: var(--ds-ink); }
+        @media (max-width: 960px) {
+          .news-detail-grid { grid-template-columns: minmax(0, 1fr); }
+          .news-detail-aside { position: static; }
         }
         /* Imported email HTML: match the article typography and keep fixed-width email layouts inside the column. */
         .auto-news-body {
-          font-size: 13.5px;
+          font-size: 14px;
           color: #334155;
           line-height: 1.75;
           overflow-wrap: anywhere;
@@ -546,21 +518,21 @@ export default async function NewsDetailPage({ params }: { params: Promise<Param
         .auto-news-body p { margin-bottom: 14px; }
         .auto-news-body h1, .auto-news-body h2, .auto-news-body h3, .auto-news-body h4 {
           color: #0f172a;
-          font-weight: 800;
+          font-weight: 700;
           line-height: 1.25;
           margin: 26px 0 10px;
         }
         .auto-news-body ul, .auto-news-body ol { margin: 0 0 16px 20px; }
         .auto-news-body ul { list-style: disc; }
         .auto-news-body ol { list-style: decimal; }
-        .auto-news-body a { color: #2563eb; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-        .auto-news-body img { max-width: 100% !important; height: auto !important; border-radius: 8px; }
+        .auto-news-body a { color: var(--ds-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+        .auto-news-body img { max-width: 100% !important; height: auto !important; border-radius: 12px; }
         .auto-news-body table { max-width: 100% !important; border-collapse: collapse; }
         .auto-news-body blockquote {
-          border-left: 3px solid #2563eb;
-          background: #eff6ff;
+          border-left: 3px solid var(--ds-blue);
+          background: var(--ds-blue-soft);
           padding: 14px 18px;
-          border-radius: 0 8px 8px 0;
+          border-radius: 0 12px 12px 0;
           margin: 20px 0;
         }
       `}</style>
