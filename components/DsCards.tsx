@@ -26,7 +26,7 @@ export function DispatchCard({ item, headingLevel = 3 }: { item: NewsItem; headi
   );
 }
 
-/** Large news feature: image panel with an overlapping white copy card. */
+/** Lead news card: the full cover image (never cropped) above a clean copy block. */
 export function NewsFeature({
   item,
   fallbackImage,
@@ -41,30 +41,34 @@ export function NewsFeature({
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
   const href = `/news/${item.slug}`;
   return (
-    <article className="ds-feature">
+    <article className="ds-card ds-feature">
       <Link href={href} className="ds-feature__media" tabIndex={-1} aria-hidden="true">
-        <span className="ds-tag ds-tag--white">{label}</span>
         <Image
           src={item.coverImage ?? fallbackImage}
           alt=""
           fill
           priority
-          sizes="(max-width: 960px) 100vw, 58vw"
+          sizes="(max-width: 960px) 100vw, 56vw"
         />
       </Link>
-      <div className="ds-feature__card">
+      <div className="ds-feature__body">
         <div className="ds-meta">
-          <span>{getNewsCategories(item).join(' · ')}</span>
+          <span className="ds-tag">{label}</span>
           <span>{item.date}</span>
         </div>
-        <Heading className="ds-feature__title">
+        <Heading className="ds-feature__title ds-clamp-2">
           <Link href={href}>{item.title}</Link>
         </Heading>
-        <p className="ds-excerpt ds-clamp-3">{item.excerpt}</p>
+        <p className="ds-excerpt ds-clamp-2">{item.excerpt}</p>
         <div className="ds-feature__foot">
           <span className="ds-byline">
             <AuthorAvatar author={item.author} />
-            {item.author.name}
+            <span>
+              {item.author.name}
+              <span className="ds-muted" style={{ display: 'block', fontSize: 10.5, fontWeight: 400 }}>
+                {getNewsCategories(item).join(' · ')}
+              </span>
+            </span>
           </span>
           <Link href={href} className="ds-btn" aria-label={`Read the briefing: ${item.title}`}>
             <BtnLabel>Read the briefing</BtnLabel>

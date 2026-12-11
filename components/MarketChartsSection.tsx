@@ -30,10 +30,9 @@ function QuoteRow({ item }: { item: MarketLevel }) {
   const available = item.numericValue !== null;
   const tone = item.up === true ? 'ds-up' : item.up === false ? 'ds-down' : 'ds-flat';
   const shortChange = item.change.replace(' vs previous close', '');
-  const details = [
-    item.previousValue ? `Prev ${item.previousValue}` : null,
-    item.dataDate ? `Data date: ${item.dataDate}${item.sourceStatus === 'provisional' ? ' · provisional' : ''}` : null,
-  ].filter(Boolean).join(' · ');
+  const sub = available
+    ? [item.previousValue ? `Prev ${item.previousValue}` : null, item.dataDate].filter(Boolean).join(' · ')
+    : 'Awaiting data';
 
   return (
     <li className="ds-quote">
@@ -44,25 +43,16 @@ function QuoteRow({ item }: { item: MarketLevel }) {
           {item.stale && <span className="ds-stale">STALE</span>}
         </div>
         <div className="ds-quote__sub">
-          {available ? details || 'Awaiting data' : 'Awaiting data'}
-          {available && item.sourceName && (
-            <>
-              {' · '}
-              {item.sourceUrl ? (
-                <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.sourceName}</a>
-              ) : (
-                item.sourceName
-              )}
-            </>
-          )}
+          {sub}
+          {available && item.sourceStatus === 'provisional' && <span title="Provisional value from the source"> · prov.</span>}
         </div>
       </div>
-      <div>
+      <div style={{ textAlign: 'right' }}>
         <div className={`ds-quote__value${available ? '' : ' ds-quote__value--na'}`}>
           {available ? item.value : 'Unavailable'}
         </div>
         {available && (
-          <div className={`ds-quote__change ${tone}`} style={{ textAlign: 'right' }}>
+          <div className={`ds-quote__change ${tone}`}>
             {item.up === true ? '▲ ' : item.up === false ? '▼ ' : ''}
             {shortChange}
           </div>
@@ -78,6 +68,10 @@ export default function MarketChartsSection({ snapshot }: { snapshot: MarketSnap
   const rows = toMarketLevels(snapshot, category.ids);
   const updatedAt = formatSnapshotTime(snapshot?.snapshotUpdatedAt ?? null);
   const status = snapshot?.status ?? 'unavailable';
+  // One source line for the visible rows (deduplicated), instead of a link on every row.
+  const sources = [...new Map(
+    rows.filter((r) => r.sourceName).map((r) => [r.sourceName as string, { name: r.sourceName as string, url: r.sourceUrl }]),
+  ).values()];
 
   return (
     <section aria-labelledby="mkt-section-title" className="ds-card ds-market">
@@ -110,6 +104,18 @@ export default function MarketChartsSection({ snapshot }: { snapshot: MarketSnap
       <ul className="ds-quotes" aria-live="polite">
         {rows.map((item) => <QuoteRow key={item.id} item={item} />)}
       </ul>
+
+      {sources.length > 0 && (
+        <p className="ds-market__sources">
+          Sources:{' '}
+          {sources.map((src, i) => (
+            <span key={src.name}>
+              {i > 0 && ', '}
+              {src.url ? <a href={src.url} target="_blank" rel="noopener noreferrer">{src.name}</a> : src.name}
+            </span>
+          ))}
+        </p>
+      )}
 
       <p className="ds-market__disclaimer">
         Daily reference values, not live quotes: US Treasury par yields, EIA physical spot crude (published several
