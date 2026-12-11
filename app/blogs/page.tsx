@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { blogs } from '@/lib/data';
 import EmptyState from '@/components/EmptyState';
 import Pagination from '@/components/Pagination';
-import { BlogTextCard, LeadVisual } from '@/components/DsCards';
-import { BtnLabel, SearchIcon } from '@/components/DsIcons';
+import { SearchIcon } from '@/components/DsIcons';
+import { PageTitle, StoryCard, blogStory } from '@/components/NpCards';
 
 const ITEMS_PER_PAGE = 8;
 
@@ -54,28 +54,20 @@ export default function CreatorBlogsPage() {
   const secondaryBlogs = showFeaturedBlog ? pageBlogs.slice(1) : pageBlogs;
 
   return (
-    <div className="ds ds-page">
+    <div className="ds ds-page np-page">
       <div className="ds-container">
-        <nav aria-label="Breadcrumb" className="ds-crumbs">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Creator Blogs</span>
-        </nav>
-
-        <header className="ds-page-head" style={{ paddingTop: 20 }}>
-          <div>
-            <p className="ds-eyebrow">The Hedge Front · Dispatches &amp; editorial essays</p>
-            <h1 className="ds-serif ds-display">
-              Creator <em>blogs</em>
-            </h1>
-          </div>
-          <div className="ds-page-head__aside">
-            <p className="ds-page-head__note">
-              First-person research essays, regulatory investigations, and market structure dispatches curated by the ISFT Editorial Desk.
-            </p>
-            <p className="ds-page-head__date">{blogs.length} dispatches</p>
-          </div>
-        </header>
+        <PageTitle
+          crumbs={
+            <nav aria-label="Breadcrumb" className="ds-crumbs">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Creator Blogs</span>
+            </nav>
+          }
+          title="Creator Blogs"
+          description="First-person research essays, regulatory investigations and market structure dispatches curated by the ISFT Editorial Desk."
+          aside={<span>{blogs.length} dispatches</span>}
+        />
 
         <div className="ds-toolbar">
           <div className="ds-tabs" role="group" aria-label="Filter blogs by topic">
@@ -97,7 +89,7 @@ export default function CreatorBlogsPage() {
 
           <label className="ds-search">
             <SearchIcon />
-            <span className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+            <span className="sr-only">
               Search blogs
             </span>
             <input
@@ -140,33 +132,15 @@ export default function CreatorBlogsPage() {
         ) : (
           <>
             {featuredBlog && (
-              <section aria-label="Lead dispatch" className="ds-lead" style={{ marginBottom: 16 }}>
-                <LeadVisual image={LEAD_IMAGE} />
-                <div className="ds-card ds-lead__copy">
-                  <div className="ds-tags-row">
-                    <span className="ds-tag">{featuredBlog.tags[0] ?? featuredBlog.columnName}</span>
-                    <span className="ds-tag ds-tag--line">Latest</span>
-                  </div>
-                  <h2 className="ds-serif ds-lead__title">
-                    <Link href={`/blogs/${featuredBlog.slug}`}>{featuredBlog.title}</Link>
-                  </h2>
-                  <p className="ds-excerpt" style={{ fontSize: 13, maxWidth: 520 }}>{featuredBlog.excerpt}</p>
-                  <div className="ds-lead__foot">
-                    <span className="ds-lead__meta">
-                      {featuredBlog.author.name} · {featuredBlog.date} · {featuredBlog.readTime || '6 min read'}
-                    </span>
-                    <Link href={`/blogs/${featuredBlog.slug}`} className="ds-btn" aria-label={`Read the dispatch: ${featuredBlog.title}`}>
-                      <BtnLabel>Read the dispatch</BtnLabel>
-                    </Link>
-                  </div>
-                </div>
+              <section aria-label="Lead dispatch" className="np-wide np-wide--page">
+                <StoryCard story={blogStory(featuredBlog, LEAD_IMAGE)} size="lead" headingLevel={2} priority />
               </section>
             )}
 
             {secondaryBlogs.length > 0 && (
               <section aria-label={showFeaturedBlog ? 'More dispatches' : 'Matching dispatches'}>
-                <div className="ds-grid-3">
-                  {secondaryBlogs.map((b) => <BlogTextCard key={b.id} blog={b} />)}
+                <div className="np-grid-3 np-grid-3--ruled">
+                  {secondaryBlogs.map((b) => <StoryCard key={b.id} story={blogStory(b)} size="sm" headingLevel={2} />)}
                 </div>
               </section>
             )}

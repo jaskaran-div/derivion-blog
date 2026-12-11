@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { NEWS_PAGE_SIZE as ITEMS_PER_PAGE, newsPageHref } from '@/lib/site';
 import type { NewsItem } from '@/lib/data';
 import Pagination from '@/components/Pagination';
-import { DispatchCard, NewsLeadCompact } from '@/components/DsCards';
+import { StoryCard, newsStory } from '@/components/NpCards';
 import { newsCategories as categories, matchesCategory, type NewsCategory } from '@/lib/newsCategories';
 
 /**
@@ -19,7 +19,7 @@ export default function NewsFeed({ items, page = 1 }: { items: NewsItem[]; page?
   const filteredItems = items.filter(item => matchesCategory(item, activeCategory));
   const pageItems = filteredItems.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
-  // The newest briefing leads page 1 of the unfiltered feed as a compact horizontal card.
+  // The newest briefing leads page 1 of the unfiltered feed as a horizontal splash.
   const lead = !isFiltered && currentPage === 1 ? pageItems[0] : undefined;
   const gridItems = lead ? pageItems.slice(1) : pageItems;
 
@@ -55,13 +55,13 @@ export default function NewsFeed({ items, page = 1 }: { items: NewsItem[]; page?
       {filteredItems.length > 0 ? (
         <>
           {lead && (
-            <div style={{ marginBottom: 16 }}>
-              <NewsLeadCompact item={lead} fallbackImage="/images/news/2nd-oct.png" />
+            <div className="np-wide np-wide--page">
+              <StoryCard story={newsStory(lead, '/images/news/2nd-oct.png')} size="lead" headingLevel={2} priority />
             </div>
           )}
           {gridItems.length > 0 && (
-            <div className="ds-grid-3">
-              {gridItems.map((item) => <DispatchCard key={item.id} item={item} headingLevel={2} />)}
+            <div className="np-grid-3 np-grid-3--feed">
+              {gridItems.map((item) => <StoryCard key={item.id} story={newsStory(item)} size="md" headingLevel={2} />)}
             </div>
           )}
         </>
