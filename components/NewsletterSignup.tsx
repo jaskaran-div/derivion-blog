@@ -98,9 +98,9 @@ export default function NewsletterSignup() {
           display: flex;
           align-items: center;
           gap: 8px;
-          padding: 5px 5px 5px 20px;
+          padding: 5px 5px 5px 16px;
           border: 1px solid var(--ds-line);
-          border-radius: 999px;
+          border-radius: 2px;
           background: #ffffff;
           transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
@@ -126,11 +126,11 @@ export default function NewsletterSignup() {
           flex: 0 0 auto;
           height: 40px;
           padding: 0 22px;
-          border-radius: 999px;
+          border-radius: 2px;
           background: var(--ds-ink);
           color: #fff;
           font-size: 12px;
-          font-weight: 500;
+          font-weight: 700;
           transition: background 0.15s ease, transform 0.15s ease;
         }
 
@@ -174,7 +174,7 @@ export default function NewsletterSignup() {
             flex-direction: column;
             align-items: stretch;
             padding: 6px;
-            border-radius: 20px;
+            border-radius: 2px;
           }
 
           .da-newsletter__controls input {

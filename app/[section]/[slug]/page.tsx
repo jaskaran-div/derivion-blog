@@ -248,7 +248,7 @@ export default async function DetailPage({ params }: { params: Promise<Params> }
       }} />
 
       {/* Main content area */}
-      <div className="container" style={{ padding: '48px 24px 64px' }}>
+      <div className="container" style={{ padding: '48px clamp(12px, 1.5vw, 18px) 64px' }}>
         <div style={{ display: 'flex', gap: '48px', alignItems: 'flex-start' }}>
           {/* Body content */}
           <article style={{ flex: 1, minWidth: 0 }}>

@@ -41,7 +41,7 @@
   --font-sans: Arial, Helvetica, sans-serif;
   --font-mono: Arial, Helvetica, sans-serif;
 
-  --max-w: 1280px;
+  --max-w: 1400px;
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -96,8 +96,8 @@ button {
   max-width: var(--max-w);
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(16px, 3vw, 24px);
-  padding-right: clamp(16px, 3vw, 24px);
+  padding-left: clamp(12px, 1.5vw, 18px);
+  padding-right: clamp(12px, 1.5vw, 18px);
 }
 
 /* Typography Classes */
@@ -504,7 +504,7 @@ span.page-btn {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 clamp(16px, 3vw, 24px);
+  padding: 0 clamp(12px, 1.5vw, 18px);
 }
 
 /* ── LEFT SIDE ── */
@@ -880,8 +880,8 @@ span.page-btn {
     margin: 32px 0 20px;
   }
   .container {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 }
 
@@ -955,9 +955,9 @@ span.page-btn {
 }
 
 .ds-container {
-  width: min(1320px, 100%);
+  width: min(1400px, 100%);
   margin: 0 auto;
-  padding: 0 clamp(14px, 2.2vw, 24px);
+  padding: 0 clamp(12px, 1.5vw, 18px);
 }
 
 .ds :focus-visible {

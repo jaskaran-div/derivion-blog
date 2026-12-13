@@ -149,7 +149,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<Pa
         .art { padding-bottom: 24px; }
 
         .art-hero { padding: 0 0 clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--ds-line-strong); }
-        .art-hero__inner { max-width: 1240px; }
+        .art-hero__inner { max-width: 1320px; }
         .art-hero__inner > *:not(.art-crumbs) { max-width: 900px; }
         .art-crumbs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; font-size: 11.5px; color: var(--ds-muted); margin-bottom: clamp(24px, 4vw, 40px); }
         .art-crumbs a:hover { color: var(--ds-blue); }
