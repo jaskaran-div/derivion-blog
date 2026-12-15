@@ -75,7 +75,10 @@ export function SectionRule({
       <Tag id={id} className="np-rule__title">{title}</Tag>
       {href && (
         <Link href={href} className="np-rule__link">
-          {linkLabel} <span aria-hidden="true">&rarr;</span>
+          {linkLabel}
+          {/* Names the section so each "View all" link reads differently to screen readers. */}
+          {typeof title === 'string' && <span className="sr-only"> {title}</span>}{' '}
+          <span aria-hidden="true">&rarr;</span>
         </Link>
       )}
     </div>
